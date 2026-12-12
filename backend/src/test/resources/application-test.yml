@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ciudadana;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+app:
+  jwt:
+    secreto: secreto-de-pruebas-con-mas-de-treinta-y-dos-caracteres
+    expiracion-minutos: 60
+  fotos:
+    directorio: target/fotos-prueba
+  moderador:
+    email: moderador@test.co
+    password: Moderador123

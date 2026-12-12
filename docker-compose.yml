@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ciudadana
+      MYSQL_USER: ${DB_USER:-ciudadana}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-ciudadana}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      TZ: America/Bogota
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 10
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/ciudadana?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+    ports:
+      - "8080:8080"
+    volumes:
+      - fotos:/app/fotos
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  fotos:

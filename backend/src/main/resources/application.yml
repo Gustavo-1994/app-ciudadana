@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: ciudadana-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ciudadana?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota}
+    username: ${DB_USER:ciudadana}
+    password: ${DB_PASSWORD:ciudadana}
+  jpa:
+    open-in-view: true
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+app:
+  zona-horaria: America/Bogota
+  jwt:
+    secreto: ${JWT_SECRET:desarrollo-solo-local-cambiar-por-un-secreto-largo}
+    expiracion-minutos: ${JWT_EXPIRACION_MINUTOS:43200}
+  fotos:
+    directorio: ${FOTOS_DIRECTORIO:./fotos}
+    url-base: ${FOTOS_URL_BASE:/api/fotos/}
+  moderador:
+    nombre: ${MODERADOR_NOMBRE:Moderación}
+    email: ${MODERADOR_EMAIL:}
+    password: ${MODERADOR_PASSWORD:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
